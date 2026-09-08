@@ -22,10 +22,7 @@ const errorHandler = require("./middleware/errorHandler");
 function createApp() {
   const app = express();
 
-  const allowed = process.env.ALLOWED_ORIGIN;
-  app.use(cors({
-    origin: allowed ? allowed.split(",").map((s) => s.trim()) : (process.env.NODE_ENV === "production" ? false : true),
-  }));
+  app.use(cors({ origin: true }));
   app.use(express.json({ limit: "2mb" }));
 
   // ---- Task endpoints ------------------------------------------------
