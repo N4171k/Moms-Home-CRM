@@ -135,6 +135,108 @@ npm run lint                # checks modules for hardcoded business-logic litera
 
 ---
 
+## How Each Metric Is Calculated
+
+All metrics are computed in-memory from uploaded CSV rows via pure functions
+`(rows, config) => result`. There is no database. Every threshold and weight
+lives in `backend/src/config/defaultConfig.js` and can be overridden per request.
+
+### Shared helpers
+
+| Helper | Formula | Used by |
+|--------|---------|---------|
+| `weightedScore(components, reciprocal)` | For each component: `norm = min(value / max, 1)`, `total += weight × norm`. If `reciprocal` is set: `total += weight × (1 − norm)`. Final: `min(100, (total / weightSum) × 100)` | NDR priority, Abandoned urgency |
+| `num(v)` | Strip non-numeric chars → `parseFloat()` | All modules |
+| `daysBetween(a, b)` | `Math.round((b − a) / 86_400_000)` | Power Users, NDR, Abandoned |
+| `minutesBetween(a, b)` | `Math.round((b − a) / 60_000)` | Abandoned Checkouts |
+
+---
+
+### Task 1 — RTO Summary (`rtoSummary.js`)
+
+| Metric | Calculation |
+|--------|-------------|
+| **Total Shipments** | `rows.length` — every row in the uploaded CSV |
+| **RTO Count** | Count of rows where `current status === "RTO"` |
+| **RTO %** | `(RTO Count ÷ Total Shipments) × 100`, rounded to 2 dp |
+| **RTO Reason Breakdown** | Group RTO rows by `rto reason`. For each reason: `count` = rows with that reason; `percentageOfRto = (count ÷ RTO Count) × 100` |
+| **RTO by State/City** | Group RTO rows by `state` / `city`. For each group: `count`, `percentageOfRto = (count ÷ RTO Count) × 100`, `valueStuck = sum of order value (inr)` |
+| **Flagged High-Value RTO** | RTO rows where `order value (inr) > config.rto.highValueThreshold` (default ₹2,000) |
+| **High RTO-Risk Customers** | All shipment rows grouped by customer key (phone, fallback: customer name). Customers with `historical RTO count ≥ config.rto.riskRepeatCount` (default 2) are flagged |
+
+---
+
+### Task 2 — NDR Tracker (`ndrTracker.js`)
+
+| Metric | Calculation |
+|--------|-------------|
+| **NDR Shipments** | Count of rows where `current status === "NDR"` |
+| **NDR by Reason** | Group NDR rows by `ndr reason`; count per group |
+| **NDR Priority Score (0–100)** | `weightedScore` with two components: `{ value: deliveryAttempts, weight: 0.6, max: maxDeliveryAttemptsInDataset }` and `{ value: orderValue, weight: 0.4, max: 10000 }`. Higher attempts and higher value → higher score. Reciprocal not used here. Call list sorted descending by this score. |
+| **Recency filter** | Optional `suggestedDateTimeWindow`: `"today"` keeps rows where `last update date` is today; `"this_week"` keeps rows updated within the last 7 days; `"all"` (default) keeps everything |
+
+---
+
+### Task 3 — Returns Analysis (`returnsAnalysis.js`)
+
+| Metric | Calculation |
+|--------|-------------|
+| **Delivered + Returned Base** | Rows where `current status` is `"Delivered"` or `"Returned"` |
+| **Return Count** | Subset of base where `current status === "Returned"` |
+| **Overall Return Rate** | `(Return Count ÷ Base Count) × 100`, rounded to 2 dp |
+| **Return Reason Breakdown** | Group returned rows by `rto reason`. For each: `count`; `percentageOfReturns = (count ÷ Return Count) × 100` |
+| **Return Rate by City / Courier** | Group base by city/courier. For each slice: `returnRate = (returned in slice ÷ total in slice) × 100` |
+| **Anomaly / Escalation flag** | A slice is flagged `"Escalate to Product/Quality"` when: `returnRate > overallReturnRate × config.returns.spikeMultiplier` (default 1.5×) **AND** `sampleSize ≥ config.returns.minSampleSize` (default 5) |
+| **Recommendation text** | Auto-generated paragraph listing escalated slices and overall rate |
+
+---
+
+### Task 4 — Cancellation Audit (`cancellationAudit.js`)
+
+| Metric | Calculation |
+|--------|-------------|
+| **Total Orders** | `rows.length` |
+| **Cancelled + Refunded Count** | Rows where `financial status` is `"Cancelled"` or `"Refunded"` |
+| **Overall Cancellation Rate** | `(Cancelled Count ÷ Total Orders) × 100` |
+| **Reason Breakdown** | Group cancelled rows by `cancel reason`. For each: `count`; `percentageOfCancelled = (count ÷ Cancelled Count) × 100`; `totalValue = sum of order value (inr)`; `category` from `config.cancellations.reasonCategoryMap` |
+| **Alert Severity** | Evaluated from `config.cancellations.alertBands` (default: ≥20% → `"high"`, ≥10% → `"watch"`). First matching band sets the severity for that reason |
+
+---
+
+### Task 5 — Power Users / Retention (`powerUsers.js`)
+
+All metrics are aggregated per customer over a rolling `config.powerUsers.windowMonths` window (default 6 months).
+
+| Metric | Calculation |
+|--------|-------------|
+| **Total Orders (per customer)** | Count of orders for that customer within the window |
+| **Lifetime Value / LTV** | Sum of `order value (inr)` for that customer, **excluding** orders with `financial status` of `"Cancelled"` or `"Refunded"` |
+| **Average Order Value / AOV** | `LTV ÷ Total Orders` |
+| **Days Since Last Order** | `daysBetween(max(order dates for customer), reference date)` |
+| **Segment Classification** | Evaluated in priority order against the per-customer metrics: |
+| — **VIP** | `totalOrders ≥ 4` **AND** `LTV ≥ ₹15,000` |
+| — **At Risk of Churn** | `daysSinceLastOrder ≥ 60` **AND** `totalOrders ≥ 2` |
+| — **New Repeat Buyer** | `totalOrders === 2` **AND** `daysSinceLastOrder < 60` |
+| — **Active** (fallback) | None of the above match |
+| **Segment Counts** | Count of customers in each segment |
+| **Suggested Retention Action** | VIP → "Early access / loyalty perk"; At Risk → "Win-back discount code"; New Repeat Buyer → "Nurture with category recommendation"; Active → "Standard lifecycle email flow" |
+
+---
+
+### Task 6 — Abandoned Checkouts (`abandonedCheckouts.js`)
+
+| Metric | Calculation |
+|--------|-------------|
+| **Total Open Checkouts** | Rows where `checkout recovered` ≠ `"Yes"` |
+| **High-Value Cart** | `cart value (inr) ≥ config.abandoned.highValueThreshold` (default ₹3,000) |
+| **Good Customer** | `customerType === "Returning"` **AND** `historicOrders ≥ 1`, **OR** `historicLtv ≥ ₹5,000` |
+| **Priority Flag** | If `config.abandoned.requireBoth` (default false): requires High-Value **AND** Good Customer; otherwise High-Value **OR** Good Customer is enough |
+| **Urgency Score (0–100)** | `weightedScore` with: `{ value: cartValue, weight: 0.5, max: maxCartValueInDataset }` (higher cart = more urgent) **and reciprocal** `{ value: minutesSinceLastActivity, weight: 0.5, max: 720 min (12 h) }` (less time since activity = more urgent). The reciprocal inverts the recency term so recent activity boosts the score. Priority queue sorted descending by this score. |
+| **Minutes Since Last Activity** | `minutesBetween(lastActivityDate, referenceDate)` |
+| **Summary counts** | `highValueCount`, `goodCustomerCount`, `priorityCount` (number in priority queue), `totalOpen` |
+
+---
+
 ## How "no hardcoded data" is enforced
 
 - Every threshold, weight, mapping and segment rule lives in
