@@ -8,11 +8,9 @@ const { createApp } = require("../src/app");
 
 const app = createApp();
 
-// Vercel expects a named export `handler`.
-module.exports = {
-  app,
-  handler: app,
-};
+// Vercel Node serverless requires the default export to be the handler.
+module.exports = app;
+module.exports.default = app;
 
 // Local dev bootstrap (only when executed directly, not when imported by Vercel).
 if (require.main === module) {
