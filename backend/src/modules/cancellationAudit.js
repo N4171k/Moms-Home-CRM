@@ -53,7 +53,7 @@ function cancellationAudit(rows, config) {
       return {
         reason,
         count: cur.count,
-        pctOfCancelled: pct,
+        percentageOfCancelled: pct,
         totalValue: +cur.totalValue.toFixed(2),
         category: categoryMap[reason] !== undefined ? categoryMap[reason] : fallbackCategory,
         alertSeverity: severityFor(pct, alertBands) || "",
@@ -63,9 +63,9 @@ function cancellationAudit(rows, config) {
 
   const alerts = reasonBreakdown
     .filter((r) => r.alertSeverity !== "")
-    .map((r) => ({ reason: r.reason, pct: r.pctOfCancelled, thresholdBreached: r.alertSeverity }));
+    .map((r) => ({ reason: r.reason, percentage: r.percentageOfCancelled, thresholdBreached: r.alertSeverity }));
 
-  const csv = toCsv(reasonBreakdown, ["reason", "count", "pctOfCancelled", "totalValue", "category", "alertSeverity"]);
+  const csv = toCsv(reasonBreakdown, ["reason", "count", "percentageOfCancelled", "totalValue", "category", "alertSeverity"]);
 
   return {
     summary: { totalOrders, cancelledCount, overallRate },

@@ -3,7 +3,7 @@ import SummaryCard from "../components/SummaryCard.jsx";
 import DataTable from "../components/DataTable.jsx";
 import DonutChart from "../components/charts/DonutChart.jsx";
 import LineChart from "../components/charts/LineChart.jsx";
-import { cnt } from "../components/charts/fmt.js";
+import { count } from "../components/charts/fmt.js";
 import { endpoints } from "../api/endpoints.js";
 
 export default function NdrTracker() {
@@ -25,7 +25,7 @@ export default function NdrTracker() {
               data={res.groupedByReason}
               labelKey="reason"
               valueKey="count"
-              valueFormatter={cnt}
+              valueFormatter={count}
             />
             <LineChart
               title="Priority Score Curve (0–100)"
@@ -40,14 +40,35 @@ export default function NdrTracker() {
           <DataTable
             title="Today's Call List (priority-sorted)"
             rows={res.callList}
-            columns={["awb", "orderId", "customer", "phone", "city", "attempts", "orderValue", "priorityScore", "reason", "suggestedAction"].map((k) => ({ key: k, label: k }))}
+            columns={[
+              { key: "awb", label: "AWB" },
+              { key: "orderId", label: "Order ID" },
+              { key: "customer", label: "Customer" },
+              { key: "phone", label: "Phone" },
+              { key: "city", label: "City" },
+              { key: "attempts", label: "Delivery Attempts" },
+              { key: "orderValue", label: "Order Value" },
+              { key: "priorityScore", label: "Priority Score" },
+              { key: "reason", label: "Reason" },
+              { key: "suggestedAction", label: "Suggested Action" },
+            ]}
           />
           {res.groupedByReason?.map((g) => (
             <DataTable
               key={g.reason}
               title={`${g.reason} (${g.count})`}
               rows={g.shipments}
-              columns={["awb", "orderId", "customer", "phone", "city", "attempts", "orderValue", "priorityScore", "suggestedAction"].map((k) => ({ key: k, label: k }))}
+              columns={[
+                { key: "awb", label: "AWB" },
+                { key: "orderId", label: "Order ID" },
+                { key: "customer", label: "Customer" },
+                { key: "phone", label: "Phone" },
+                { key: "city", label: "City" },
+                { key: "attempts", label: "Delivery Attempts" },
+                { key: "orderValue", label: "Order Value" },
+                { key: "priorityScore", label: "Priority Score" },
+                { key: "suggestedAction", label: "Suggested Action" },
+              ]}
             />
           ))}
         </div>

@@ -2,6 +2,6 @@
 export const inr = (v) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(v);
 
-export const cnt = (v) => Number(v).toLocaleString("en-IN");
+export const count = (v) => Number(v).toLocaleString("en-IN");
 
-export const pct = (v) => `${v}%`;
+export const percent = (v) => `${v}%`;

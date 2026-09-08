@@ -3,7 +3,7 @@ import SummaryCard from "../components/SummaryCard.jsx";
 import DataTable from "../components/DataTable.jsx";
 import DonutChart from "../components/charts/DonutChart.jsx";
 import BarChart from "../components/charts/BarChart.jsx";
-import { cnt, pct } from "../components/charts/fmt.js";
+import { count, percent } from "../components/charts/fmt.js";
 import { endpoints } from "../api/endpoints.js";
 
 export default function ReturnsAnalysis() {
@@ -34,7 +34,7 @@ export default function ReturnsAnalysis() {
               data={res.reasonBreakdown}
               labelKey="reason"
               valueKey="count"
-              valueFormatter={cnt}
+              valueFormatter={count}
             />
             <BarChart
               title="Return Rate by City"
@@ -42,7 +42,7 @@ export default function ReturnsAnalysis() {
               data={res.cityBreakdown}
               labelKey="name"
               valueKey="returnRate"
-              valueFormatter={pct}
+              valueFormatter={percent}
               colorFor={(r) => (r.escalate ? "#C0392B" : "#B3541E")}
             />
           </div>
@@ -53,7 +53,7 @@ export default function ReturnsAnalysis() {
               data={res.courierBreakdown}
               labelKey="name"
               valueKey="returnRate"
-              valueFormatter={pct}
+              valueFormatter={percent}
               colorFor={(r) => (r.escalate ? "#C0392B" : "#1F3A5F")}
             />
             <BarChart
@@ -63,7 +63,7 @@ export default function ReturnsAnalysis() {
               labelKey="name"
               valueKey="returned"
               color="#2E6E4E"
-              valueFormatter={cnt}
+              valueFormatter={count}
             />
           </div>
           <DataTable title="Return Reason Breakdown (detail)" rows={res.reasonBreakdown} />

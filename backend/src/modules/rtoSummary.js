@@ -17,13 +17,13 @@ const clean = (v) => String(v == null ? "" : v).trim();
 
 function rtoSummary(rows, config) {
   if (!rows.length) {
-    return { summary: { totalShipments: 0, rtoCount: 0, rtoPct: 0 }, reasonBreakdown: [], geoBreakdown: { state: [], city: [] }, flaggedHighValue: [], highRiskCustomers: [], csv: "" };
+    return { summary: { totalShipments: 0, rtoCount: 0, rtoPercentage: 0 }, reasonBreakdown: [], geoBreakdown: { state: [], city: [] }, flaggedHighValue: [], highRiskCustomers: [], csv: "" };
   }
 
   const totalShipments = rows.length;
   const rtoRows = rows.filter((r) => clean(r["current status"]) === "RTO");
   const rtoCount = rtoRows.length;
-  const rtoPct = totalShipments ? +((rtoCount / totalShipments) * 100).toFixed(2) : 0;
+  const rtoPercentage = totalShipments ? +((rtoCount / totalShipments) * 100).toFixed(2) : 0;
 
   // RTO reason breakdown
   const reasonMap = new Map();
@@ -32,7 +32,7 @@ function rtoSummary(rows, config) {
     reasonMap.set(reason, (reasonMap.get(reason) || 0) + 1);
   }
   const reasonBreakdown = [...reasonMap.entries()]
-    .map(([reason, count]) => ({ reason, count, pctOfRto: rtoCount ? +((count / rtoCount) * 100).toFixed(2) : 0 }))
+    .map(([reason, count]) => ({ reason, count, percentageOfRto: rtoCount ? +((count / rtoCount) * 100).toFixed(2) : 0 }))
     .sort((a, b) => b.count - a.count);
 
   // Geo breakdown by state and by city
@@ -51,7 +51,7 @@ function rtoSummary(rows, config) {
         level,
         name,
         count: cur.count,
-        pctOfRto: rtoCount ? +((cur.count / rtoCount) * 100).toFixed(2) : 0,
+        percentageOfRto: rtoCount ? +((cur.count / rtoCount) * 100).toFixed(2) : 0,
         valueStuck: +cur.valueStuck.toFixed(2),
       }))
       .sort((a, b) => b.count - a.count);
@@ -95,12 +95,12 @@ function rtoSummary(rows, config) {
 
   // CSV: reason table + flattened geo table
   const csv = toCsv([
-    ...reasonBreakdown.map((r) => ({ table: "reason", reason: r.reason, count: r.count, pctOfRto: r.pctOfRto })),
-    ...[...geoByState, ...geoByCity].map((g) => ({ table: "geo", reason: `${g.level}:${g.name}`, count: g.count, pctOfRto: g.pctOfRto, valueStuck: g.valueStuck })),
-  ], ["table", "reason", "count", "pctOfRto", "valueStuck"]);
+    ...reasonBreakdown.map((r) => ({ table: "reason", reason: r.reason, count: r.count, percentageOfRto: r.percentageOfRto })),
+    ...[...geoByState, ...geoByCity].map((g) => ({ table: "geo", reason: `${g.level}:${g.name}`, count: g.count, percentageOfRto: g.percentageOfRto, valueStuck: g.valueStuck })),
+  ], ["table", "reason", "count", "percentageOfRto", "valueStuck"]);
 
   return {
-    summary: { totalShipments, rtoCount, rtoPct },
+    summary: { totalShipments, rtoCount, rtoPercentage },
     reasonBreakdown,
     geoBreakdown: { state: geoByState, city: geoByCity },
     flaggedHighValue,

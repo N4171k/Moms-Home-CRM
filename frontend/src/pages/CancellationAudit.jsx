@@ -3,7 +3,7 @@ import SummaryCard from "../components/SummaryCard.jsx";
 import DataTable from "../components/DataTable.jsx";
 import FlagBadge, { severityMap } from "../components/FlagBadge.jsx";
 import BarChart from "../components/charts/BarChart.jsx";
-import { inr, cnt } from "../components/charts/fmt.js";
+import { inr, count } from "../components/charts/fmt.js";
 import { endpoints } from "../api/endpoints.js";
 
 const severityColor = (sev) =>
@@ -33,7 +33,7 @@ export default function CancellationAudit() {
                 <div key={i} className="alert-row">
                   <FlagBadge value={a.thresholdBreached} map={severityMap} />
                   <span>
-                    {a.reason} — {a.pct}% of cancellations
+                    {a.reason} — {a.percentage}% of cancellations
                   </span>
                 </div>
               ))}
@@ -46,7 +46,7 @@ export default function CancellationAudit() {
               data={res.reasonBreakdown}
               labelKey="reason"
               valueKey="count"
-              valueFormatter={cnt}
+              valueFormatter={count}
               colorFor={(r) => severityColor(r.alertSeverity)}
             />
             <BarChart
@@ -62,7 +62,7 @@ export default function CancellationAudit() {
           <DataTable
             title="Cancellation Reason Breakdown (detail)"
             rows={res.reasonBreakdown}
-            columns={["reason", "count", "pctOfCancelled", "totalValue", "category", "alertSeverity"].map((k) => ({ key: k, label: k }))}
+            columns={["reason", "count", "percentageOfCancelled", "totalValue", "category", "alertSeverity"].map((k) => ({ key: k, label: k }))}
           />
         </div>
       )}

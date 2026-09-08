@@ -4,7 +4,7 @@ import DataTable from "../components/DataTable.jsx";
 import BarChart from "../components/charts/BarChart.jsx";
 import DonutChart from "../components/charts/DonutChart.jsx";
 import LineChart from "../components/charts/LineChart.jsx";
-import { inr, cnt } from "../components/charts/fmt.js";
+import { inr, count } from "../components/charts/fmt.js";
 import { endpoints } from "../api/endpoints.js";
 
 export default function AbandonedCheckouts() {
@@ -48,7 +48,7 @@ export default function AbandonedCheckouts() {
               })()}
               labelKey="name"
               valueKey="count"
-              valueFormatter={cnt}
+              valueFormatter={count}
             />
           </div>
           <LineChart
@@ -63,12 +63,38 @@ export default function AbandonedCheckouts() {
           <DataTable
             title="Priority Queue (call now)"
             rows={res.priorityList}
-            columns={["checkoutId", "customer", "phone", "email", "cartValue", "items", "customerType", "historicOrders", "historicLtv", "minutesSinceLastActivity", "urgencyScore", "flaggedReasons"].map((k) => ({ key: k, label: k }))}
+            columns={[
+              { key: "checkoutId", label: "Checkout ID" },
+              { key: "customer", label: "Customer" },
+              { key: "phone", label: "Phone" },
+              { key: "email", label: "Email" },
+              { key: "cartValue", label: "Cart Value" },
+              { key: "items", label: "Items" },
+              { key: "customerType", label: "Customer Type" },
+              { key: "historicOrders", label: "Historic Orders" },
+              { key: "historicLtv", label: "Historic LTV" },
+              { key: "minutesSinceLastActivity", label: "Minutes Since Last Activity" },
+              { key: "urgencyScore", label: "Urgency Score" },
+              { key: "flaggedReasons", label: "Flagged Reasons" },
+            ]}
           />
           <DataTable
             title="Other (non-priority) Abandoned Checkouts"
             rows={res.otherList}
-            columns={["checkoutId", "customer", "phone", "email", "cartValue", "items", "customerType", "historicOrders", "historicLtv", "minutesSinceLastActivity", "urgencyScore", "flaggedReasons"].map((k) => ({ key: k, label: k }))}
+            columns={[
+              { key: "checkoutId", label: "Checkout ID" },
+              { key: "customer", label: "Customer" },
+              { key: "phone", label: "Phone" },
+              { key: "email", label: "Email" },
+              { key: "cartValue", label: "Cart Value" },
+              { key: "items", label: "Items" },
+              { key: "customerType", label: "Customer Type" },
+              { key: "historicOrders", label: "Historic Orders" },
+              { key: "historicLtv", label: "Historic LTV" },
+              { key: "minutesSinceLastActivity", label: "Minutes Since Last Activity" },
+              { key: "urgencyScore", label: "Urgency Score" },
+              { key: "flaggedReasons", label: "Flagged Reasons" },
+            ]}
           />
         </div>
       )}

@@ -3,7 +3,7 @@ import SummaryCard from "../components/SummaryCard.jsx";
 import DataTable from "../components/DataTable.jsx";
 import DonutChart from "../components/charts/DonutChart.jsx";
 import BarChart from "../components/charts/BarChart.jsx";
-import { inr, cnt } from "../components/charts/fmt.js";
+import { inr, count } from "../components/charts/fmt.js";
 import { endpoints } from "../api/endpoints.js";
 
 export default function RtoSummary() {
@@ -20,7 +20,7 @@ export default function RtoSummary() {
             metrics={[
               { label: "Total Shipments", value: res.summary?.totalShipments },
               { label: "RTO Count", value: res.summary?.rtoCount, color: "#B3541E" },
-              { label: "RTO %", value: res.summary?.rtoPct, formatter: "pct", color: "#B3541E" },
+              { label: "RTO %", value: res.summary?.rtoPercentage, formatter: "pct", color: "#B3541E" },
             ]}
           />
           <div className="chart-grid">
@@ -29,7 +29,7 @@ export default function RtoSummary() {
               data={res.reasonBreakdown}
               labelKey="reason"
               valueKey="count"
-              valueFormatter={cnt}
+              valueFormatter={count}
             />
             <BarChart
               title="RTO by State"
@@ -38,7 +38,7 @@ export default function RtoSummary() {
               labelKey="name"
               valueKey="count"
               color="#B3541E"
-              valueFormatter={cnt}
+              valueFormatter={count}
             />
           </div>
           <div className="chart-grid">
@@ -49,7 +49,7 @@ export default function RtoSummary() {
               labelKey="name"
               valueKey="count"
               color="#1F3A5F"
-              valueFormatter={cnt}
+              valueFormatter={count}
             />
             <BarChart
               title="Order Value Stuck in RTO per City"

@@ -31,7 +31,7 @@ function returnsAnalysis(rows, config) {
     reasonMap.set(reason, (reasonMap.get(reason) || 0) + 1);
   }
   const reasonBreakdown = [...reasonMap.entries()]
-    .map(([reason, count]) => ({ reason, count, pctOfReturns: returnCount ? +((count / returnCount) * 100).toFixed(2) : 0 }))
+    .map(([reason, count]) => ({ reason, count, percentageOfReturns: returnCount ? +((count / returnCount) * 100).toFixed(2) : 0 }))
     .sort((a, b) => b.count - a.count);
 
   // Slice return rates by city and by courier
@@ -73,7 +73,7 @@ function returnsAnalysis(rows, config) {
   const recommendation = buildRecommendation(escalations, { overallReturnRate, returnCount });
 
   const csv = toCsv(
-    [...reasonBreakdown.map((r) => ({ table: "reason", name: r.reason, count: r.count, rate: r.pctOfReturns })),
+    [...reasonBreakdown.map((r) => ({ table: "reason", name: r.reason, count: r.count, rate: r.percentageOfReturns })),
       ...[...cityByRate, ...courierByRate].map((s) => ({ table: s.level, name: s.name, count: s.returned, rate: s.returnRate, sample: s.sampleSize, escalate: s.escalate })),
     ],
     ["table", "name", "count", "rate", "sample", "escalate"]

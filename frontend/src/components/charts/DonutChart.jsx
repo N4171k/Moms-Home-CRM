@@ -75,7 +75,7 @@ export default function DonutChart({
                 {String(s[labelKey])}
               </span>
               <span className="legend-val">{valueFormatter(s.v)}</span>
-              <span className="legend-pct">{total ? pct(s.frac * 100) : "0%"}</span>
+              <span className="legend-pct">{total ? percent(s.frac * 100) : "0%"}</span>
             </div>
           ))}
         </div>
@@ -84,4 +84,4 @@ export default function DonutChart({
   );
 }
 
-const pct = (v) => `${Math.round(v)}%`;
+const percent = (v) => `${Math.round(v)}%`;

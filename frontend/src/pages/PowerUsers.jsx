@@ -4,7 +4,7 @@ import DataTable from "../components/DataTable.jsx";
 import DonutChart from "../components/charts/DonutChart.jsx";
 import BarChart from "../components/charts/BarChart.jsx";
 import LineChart from "../components/charts/LineChart.jsx";
-import { inr, cnt } from "../components/charts/fmt.js";
+import { inr, count } from "../components/charts/fmt.js";
 import { endpoints } from "../api/endpoints.js";
 
 export default function PowerUsers() {
@@ -30,7 +30,7 @@ export default function PowerUsers() {
               data={Object.entries(res.segmentCounts || {}).map(([name, count]) => ({ name, count }))}
               labelKey="name"
               valueKey="count"
-              valueFormatter={cnt}
+              valueFormatter={count}
               centerLabel={Object.values(res.segmentCounts || {}).reduce((s, n) => s + n, 0)}
             />
             <BarChart
@@ -56,7 +56,17 @@ export default function PowerUsers() {
           <DataTable
             title="Ranked Customers (by LTV, detail)"
             rows={res.rankedCustomers}
-            columns={["customer", "email", "phone", "totalOrders", "ltv", "aov", "daysSinceLastOrder", "segment", "suggestedAction"].map((k) => ({ key: k, label: k }))}
+            columns={[
+              { key: "customer", label: "Customer" },
+              { key: "email", label: "Email" },
+              { key: "phone", label: "Phone" },
+              { key: "totalOrders", label: "Total Orders" },
+              { key: "ltv", label: "Lifetime Value (LTV)" },
+              { key: "aov", label: "Average Order Value" },
+              { key: "daysSinceLastOrder", label: "Days Since Last Order" },
+              { key: "segment", label: "Segment" },
+              { key: "suggestedAction", label: "Suggested Action" },
+            ]}
           />
         </div>
       )}

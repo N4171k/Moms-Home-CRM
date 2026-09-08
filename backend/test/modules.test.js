@@ -31,7 +31,7 @@ test("Task 1 — RTO summary produces correct counts for sample file", () => {
   // Hand count: 32 shipments total; RTO rows are ORD10002,10005,10009,10011,10015,10016,10020,10025,10026,10029,10031 = 11
   assert.strictEqual(res.summary.totalShipments, 32);
   assert.strictEqual(res.summary.rtoCount, 11);
-  assert.strictEqual(res.summary.rtoPct, 34.38);
+  assert.strictEqual(res.summary.rtoPercentage, 34.38);
 
   // RTO by reason: "Incorrect/incomplete address" appears ORD10002,10009,10015,10026 = 4
   const top = res.reasonBreakdown[0];
