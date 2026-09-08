@@ -1,0 +1,41 @@
+Order ID,Customer Name,Customer Email,Customer Phone,Order Date,Product Category,Order Value (INR),Payment Method,Order Status,Cancellation Reason
+ORD-C001,Divya Verma,divya.verma@gmail.com,919870123456,2026-04-12,Apparel,2499.00,UPI,Fulfilled,
+ORD-C002,Rohan Malhotra,rohan.m@gmail.com,918877665544,2026-04-15,Electronics,15999.00,Card,Fulfilled,
+ORD-C003,Ananya Rao,ananya.rao@yahoo.com,912345678909,2026-04-18,Beauty,1199.00,COD,Fulfilled,
+ORD-C004,Karan Mehta,karan.mehta@outlook.com,919811223344,2026-04-22,Footwear,3499.00,UPI,Cancelled,Payment failed
+ORD-C005,Sara Khan,sara.khan@gmail.com,915544338877,2026-04-25,Apparel,1899.00,Card,Fulfilled,
+ORD-C006,Vikram Iyer,vikram.iyer@outlook.com,919999888777,2026-04-28,Home & Kitchen,4299.00,COD,Cancelled,"Out of stock - cancelled by ops"
+ORD-C007,Pooja Nair,pooja.nair@gmail.com,912233445566,2026-05-02,Electronics,8999.00,UPI,Cancelled,Payment failed
+ORD-C008,Rahul Bajaj,rahul.bajaj@gmail.com,919988776655,2026-05-05,Apparel,2999.00,Card,Fulfilled,
+ORD-C009,Meera Pillai,meera.pillai@icloud.com,916677889900,2026-05-08,Beauty,1599.00,COD,Cancelled,Changed mind
+ORD-C010,Jayesh Desai,jayesh.desai@yahoo.com,919876512345,2026-05-11,Electronics,12499.00,Card,Fulfilled,
+ORD-C011,Neha Kapoor,neha.kapoor@gmail.com,919988122334,2026-05-14,Footwear,2799.00,UPI,Cancelled,"Delayed delivery - lost interest"
+ORD-C012,Amit Shah,amit.shah@outlook.com,918765432109,2026-05-17,Apparel,1599.00,COD,Cancelled,Duplicate order placed
+ORD-C013,Kavya Menon,kavya.menon@gmail.com,912233667788,2026-05-20,Home & Kitchen,5499.00,Card,Fulfilled,
+ORD-C014,Arjun Nambiar,arjun.nambiar@gmail.com,918899001122,2026-05-23,Electronics,6999.00,UPI,Cancelled,Payment failed
+ORD-C015,Tarun Grover,tarun.grover@icloud.com,919088776655,2026-05-26,Apparel,3299.00,COD,Cancelled,Changed mind
+ORD-C016,Shreya Sinha,shreya.sinha@gmail.com,918877665544,2026-05-29,Beauty,2299.00,Card,Fulfilled,
+ORD-C017,Nikhil Kulkarni,nikhil.k@gmail.com,919988755443,2026-06-01,Footwear,3899.00,UPI,Cancelled,"Out of stock - cancelled by ops"
+ORD-C018,Ritika Sharma,ritika.sharma@gmail.com,915511223344,2026-06-04,Apparel,1999.00,COD,Cancelled,Payment failed
+ORD-C019,Farhan Ali,farhan.ali@outlook.com,919944556677,2026-06-07,Home & Kitchen,7999.00,Card,Cancelled,"Delayed delivery - lost interest"
+ORD-C020,Manisha Patel,manisha.patel@gmail.com,918899445566,2026-06-10,Apparel,2599.00,UPI,Fulfilled,
+ORD-C021,Varun Khanna,varun.khanna@icloud.com,919977665544,2026-06-13,Electronics,10999.00,Card,Fulfilled,
+ORD-C022,Swati Rao,swati.rao@gmail.com,912211223344,2026-06-16,Beauty,1399.00,COD,Cancelled,Changed mind
+ORD-C023,Arvind Mishra,arvind.mishra@gmail.com,919888776655,2026-06-19,Footwear,3199.00,UPI,Cancelled,Payment failed
+ORD-C024,Priya Kapoor,priya.kapoor@yahoo.com,915566778899,2026-06-22,Apparel,3999.00,Card,Fulfilled,
+ORD-C025,Rahul Bajaj,rahul.bajaj@gmail.com,919988776655,2026-06-25,Electronics,8499.00,UPI,Cancelled,Duplicate order placed
+ORD-C026,Jhanvi Shah,jhanvi.shah@gmail.com,919976543210,2026-06-28,Apparel,1799.00,COD,Cancelled,Payment failed
+ORD-C027,Aditya Verma,aditya.verma@gmail.com,918877665544,2026-07-01,Home & Kitchen,4599.00,Card,Fulfilled,
+ORD-C028,Sanya Jain,sanya.jain@gmail.com,919988775544,2026-07-04,Beauty,2499.00,UPI,Cancelled,"Delayed delivery - lost interest"
+ORD-C029,Kunal Suri,kunal.suri@outlook.com,914455667788,2026-07-07,Electronics,7499.00,Card,Fulfilled,
+ORD-C030,Ishita Bose,ishita.bose@gmail.com,918899776655,2026-07-10,Apparel,2099.00,COD,Fulfilled,
+ORD-C031,Rohan Malhotra,rohan.m@gmail.com,918877665544,2026-07-13,Footwear,4599.00,UPI,Fulfilled,
+ORD-C032,Neha Kapoor,neha.kapoor@gmail.com,919988122334,2026-07-16,Electronics,11999.00,Card,Cancelled,Payment failed
+ORD-C033,Karan Mehta,karan.mehta@outlook.com,919811223344,2026-07-19,Apparel,2799.00,UPI,Fulfilled,
+ORD-C034,Meera Pillai,meera.pillai@icloud.com,916677889900,2026-07-22,Home & Kitchen,3799.00,COD,Fulfilled,
+ORD-C035,Divya Verma,divya.verma@gmail.com,919870123456,2026-07-25,Footwear,4299.00,Card,Fulfilled,
+ORD-C036,Pooja Nair,pooja.nair@gmail.com,912233445566,2026-07-28,Beauty,1899.00,UPI,Cancelled,Changed mind
+ORD-C037,Vikram Iyer,vikram.iyer@outlook.com,919999888777,2026-08-01,Apparel,3199.00,COD,Cancelled,"Out of stock - cancelled by ops"
+ORD-C038,Arjun Nambiar,arjun.nambiar@gmail.com,918899001122,2026-08-04,Electronics,5999.00,Card,Fulfilled,
+ORD-C039,Sara Khan,sara.khan@gmail.com,915544338877,2026-08-07,Apparel,2199.00,UPI,Fulfilled,
+ORD-C040,Jayesh Desai,jayesh.desai@yahoo.com,919876512345,2026-08-10,Home & Kitchen,5299.00,Card,Cancelled,"Delayed delivery - lost interest"

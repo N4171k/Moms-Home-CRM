@@ -1,0 +1,14 @@
+{
+  "name": "crm-ops-automation",
+  "version": "1.0.0",
+  "description": "CRM Ops Automation Suite — React frontend + Node backend, config-driven and stateless (spec document + repo root for the two independent Vercel projects in /backend and /frontend)",
+  "scripts": {
+    "generate:prd": "node generate-prd.js",
+    "test": "npm test --prefix backend"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "docx": "^9.7.1"
+  }
+}

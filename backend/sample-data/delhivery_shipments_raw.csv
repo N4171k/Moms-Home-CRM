@@ -1,0 +1,33 @@
+AWB Number,Order ID,Customer Name,Phone,City,State,Pincode,Order Date,Pickup Date,Expected Delivery Date,Current Status,Delivery Attempts,NDR Reason,RTO Reason,Return Reason,Payment Mode,Order Value (INR),Courier Partner,Last Update Date
+DL7001201,ORD10001,Rahul Sharma,919876512345,Mumbai,Maharashtra,400001,2026-06-05,2026-06-06,2026-06-09,Delivered,1,,,,"Prepaid",2499,Delhivery,2026-06-09
+DL7001202,ORD10002,Priya Verma,918765432109,Delhi,Delhi,110001,2026-06-05,2026-06-06,2026-06-10,RTO,3,,Incorrect/incomplete address,,COD,3199,Delhivery,2026-06-11
+DL7001203,ORD10003,Arjun Mehta,919870123456,Bangalore,Karnataka,560001,2026-06-06,2026-06-07,2026-06-10,NDR,2,Address incomplete/incorrect,,,Prepaid,5499,BlueDart,2026-06-11
+DL7001204,ORD10004,Sneha Iyer,918877665544,Chennai,Tamil Nadu,600001,2026-06-06,2026-06-07,2026-06-10,Delivered,1,,,,"COD",1799,Delhivery,2026-06-10
+DL7001205,ORD10005,Vikram Singh,919812345678,Jaipur,Rajasthan,302001,2026-06-07,2026-06-08,2026-06-11,RTO,4,,COD customer not ready to pay,,COD,4599,Delhivery,2026-06-12
+DL7001206,ORD10006,Ananya Das,916543218767,Kolkata,West Bengal,700001,2026-06-07,2026-06-08,2026-06-11,Delivered,1,,,,"Prepaid",899,Delhivery,2026-06-11
+DL7001207,ORD10007,Rohit Patel,919887766554,Ahmedabad,Gujarat,380001,2026-06-08,2026-06-09,2026-06-12,NDR,1,Phone unreachable,,,Prepaid,7499,BlueDart,2026-06-12
+DL7001208,ORD10008,Meera Nair,919999888777,Kochi,Kerala,682001,2026-06-08,2026-06-09,2026-06-12,Returned,1,,,"Wrong size",Prepaid,1299,Delhivery,2026-06-13
+DL7001209,ORD10009,Amit Kumar,918765443210,Lucknow,Uttar Pradesh,226001,2026-06-09,2026-06-10,2026-06-13,RTO,3,,Incorrect/incomplete address,,COD,2799,Delhivery,2026-06-14
+DL7001210,ORD10010,Pooja Reddy,912345678901,Hyderabad,Telangana,500001,2026-06-09,2026-06-10,2026-06-13,Delivered,1,,,,"Prepaid",3499,Delhivery,2026-06-13
+DL7001211,ORD10011,Rajesh Gupta,919011223344,Indore,Madhya Pradesh,452001,2026-06-10,2026-06-11,2026-06-14,RTO,4,,Customer refused to accept,,COD,6199,Delhivery,2026-06-15
+DL7001212,ORD10012,Nisha Agarwal,919811223344,Delhi,Delhi,1100,2026-06-10,2026-06-11,2026-06-14,NDR,3,Customer not available,,,COD,1599,Delhivery,2026-06-15
+DL7001213,ORD10013,Sanjay Joshi,915566778899,Pune,Maharashtra,411001,2026-06-11,2026-06-12,2026-06-15,Returned,1,,,"Product damaged",Prepaid,4999,BlueDart,2026-06-16
+DL7001214,ORD10014,Kavita Bansal,912233445566,Chandigarh,Chandigarh,160001,2026-06-11,2026-06-12,2026-06-15,Delivered,1,,,,"Prepaid",2299,Delhivery,2026-06-15
+DL7001215,ORD10015,Deepak Malhotra,918899001122,Gurgaon,Haryana,122001,2026-06-12,2026-06-13,2026-06-16,RTO,2,,Incorrect/incomplete address,,COD,3999,Delhivery,2026-06-17
+DL7001216,ORD10016,Ritika Jain,919988776655,Noida,Uttar Pradesh,201301,2026-06-12,2026-06-13,2026-06-16,RTO,3,,Address not traceable,,COD,7999,Delhivery,2026-06-17
+DL7001217,ORD10017,Manish Kulkarni,916677889900,Thane,Maharashtra,400601,2026-06-13,2026-06-14,2026-06-17,NDR,1,COD amount not ready,,,COD,5999,Delhivery,2026-06-17
+DL7001218,ORD10018,Shreya Ghosh,912233667788,Kolkata,West Bengal,700091,2026-06-13,2026-06-14,2026-06-17,Delivered,1,,,,"Prepaid",999,Delhivery,2026-06-17
+DL7001219,ORD10019,Tarun Bhandari,919988122334,Dehradun,Uttarakhand,248001,2026-06-14,2026-06-15,2026-06-18,Returned,1,,,"Damaged in transit",Prepaid,3699,BlueDart,2026-06-19
+DL7001220,ORD10020,Farah Khan,915544338877,Delhi,Delhi,110085,2026-06-14,2026-06-15,2026-06-18,RTO,4,,COD customer not ready to pay,,COD,2999,Delhivery,2026-06-19
+DL7001221,ORD10021,Nikhil Saxena,919988776676,Mumbai,Maharashtra,400092,2026-06-15,2026-06-16,2026-06-19,NDR,2,Phone unreachable,,,Prepaid,1199,Delhivery,2026-06-19
+DL7001222,ORD10022,Anushka Kapoor,912211335577,Bangalore,Karnataka,560034,2026-06-15,2026-06-16,2026-06-19,NDR,1,Address incomplete/incorrect,,,Prepaid,6999,BlueDart,2026-06-20
+DL7001223,ORD10023,Vivek Pandey,919988755443,Varanasi,Uttar Pradesh,221001,2026-06-16,2026-06-17,2026-06-20,Delivered,1,,,,"COD",1899,Delhivery,2026-06-20
+DL7001224,ORD10024,Sanya Chopra,919944556677,Amritsar,Punjab,143001,2026-06-16,2026-06-17,2026-06-20,Returned,1,,,"Wrong size",Prepaid,1699,Delhivery,2026-06-21
+DL7001225,ORD10025,Gaurav Rathore,919988446655,Jaipur,Rajasthan,302015,2026-06-17,2026-06-18,2026-06-21,RTO,3,,COD customer not ready to pay,,COD,5299,Delhivery,2026-06-22
+DL7001226,ORD10026,Tanya Batra,918899776655,Surat,Gujarat,395001,2026-06-17,2026-06-18,2026-06-21,RTO,2,,Incorrect/incomplete address,,COD,6499,Delhivery,2026-06-22
+DL7001227,ORD10027,Karan Oberoi,919988112233,Delhi,Delhi,110092,2026-06-18,2026-06-19,2026-06-22,NDR,3,Customer not available,,,COD,7399,Delhivery,2026-06-23
+DL7001228,ORD10028,Divya Menon,912277889900,Kochi,Kerala,682030,2026-06-18,2026-06-19,2026-06-22,Delivered,1,,,,"Prepaid",1499,Delhivery,2026-06-22
+DL7001229,ORD10029,Rahul Sharma,919876512345,Mumbai,Maharashtra,400001,2026-06-19,2026-06-20,2026-06-23,RTO,3,,COD customer not ready to pay,,COD,4499,Delhivery,2026-06-24
+DL7001230,ORD10030,Simran Kaur,919922334455,Ludhiana,Punjab,141001,2026-06-19,2026-06-20,2026-06-23,Returned,1,,,"Not as described",Prepaid,2799,Delhivery,2026-06-24
+DL7001231,ORD10031,Aditya Prakash,918899445566,Nagpur,Maharashtra,440001,2026-06-20,2026-06-21,2026-06-24,RTO,4,,Address not traceable,,COD,3599,BlueDart,2026-06-25
+DL7001232,ORD10032,Namrata Joshi,917788990011,Bhopal,Madhya Pradesh,462001,2026-06-20,2026-06-21,2026-06-24,Delivered,1,,,,"Prepaid",2199,Delhivery,2026-06-24

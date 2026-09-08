@@ -1,0 +1,24 @@
+{
+  "name": "crm-ops-backend",
+  "version": "1.0.0",
+  "description": "CRM Ops Automation Suite backend — stateless config-driven CSV processing (RTO, NDR, Returns, Cancellations, Power Users, Abandoned Checkouts)",
+  "main": "api/index.js",
+  "scripts": {
+    "dev": "nodemon api/index.js",
+    "start": "node api/index.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "lint": "node scripts/check-no-hardcoded.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "multer": "^2.3.0",
+    "papaparse": "^5.4.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
