@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import RtoSummary from "./pages/RtoSummary.jsx";
 import NdrTracker from "./pages/NdrTracker.jsx";
 import ReturnsAnalysis from "./pages/ReturnsAnalysis.jsx";
@@ -51,6 +52,7 @@ export default function App() {
           <Route path="/settings" element={<Settings />} />
         </Routes>
       </main>
+      <Analytics />
     </div>
   );
 }
